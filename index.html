@@ -32,7 +32,7 @@ h1 i{display:block;font-style:normal;color:var(--steel);font-size:.46em;letter-s
 .brief div:first-child{border-left:0;padding-left:0}
 .brief dt{font:800 38px/1 var(--head);color:var(--gold);text-transform:uppercase;letter-spacing:.02em;font-variant-numeric:tabular-nums}
 .brief dd{margin-top:8px;font-size:14px;line-height:1.4;color:var(--mute)}
-.rules{margin-top:26px;display:grid;gap:6px;color:var(--mute);font-size:15px}
+.promo{margin-top:30px;border-top:2px solid #71e7db;border-bottom:1px solid var(--line);padding:24px 0;color:var(--text)}.promo[hidden]{display:none}.promo-kicker{color:#71e7db;font-weight:600;letter-spacing:.12em;font-size:13px}.promo h2{font:900 clamp(36px,7vw,58px)/1.1 var(--head);text-transform:uppercase;margin:10px 0 22px;color:#f1f3f6}.promo-rates{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}.promo-rates strong{color:#71e7db;font:900 48px/1.1 var(--head)}.promo-rates small{color:var(--mute);font-size:14px}.rules{margin-top:26px;display:grid;gap:6px;color:var(--mute);font-size:15px}
 .rules em{font-style:normal;font-weight:600;color:var(--text)}
 .bar{display:flex;justify-content:space-between;align-items:center;padding:20px 0 14px;color:var(--mute);font-size:14.5px}
 .bar button{background:none;border:0;border-bottom:1px solid var(--line);color:var(--steel);font:inherit;font-size:14.5px;padding:4px 0;margin-left:22px;cursor:pointer}
@@ -76,8 +76,8 @@ footer li span{color:var(--text);font-weight:600}
 <p class="kicker">Record. Mix. Shoot. Release.</p>
 <h1>SGauge<i>/ RAPDAD RADIO</i></h1>
 <p class="lede">Everything to take a record from idea to release, from one operator in Denver. Put down 50% and the date is yours.</p>
-<div class="cta"><a class="btn p" href="https://book.squareup.com/appointments/5xrmlc39z2wo4n/location/LSEBGBEBY0DG9">Book Studio</a><a class="btn" href="tel:7194157015">Call 719-415-7015</a><a class="btn" href="sms:7194157015">Text me</a><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfc_hEoJq5VvDbBCKETnASswttojCvyvAAOPyaSqAzqgnKSoA/viewform">Request a video</a><a class="btn" href="mailto:indeedopebeats@gmail.com?subject=Booking">Send a demo</a></div>
-<dl class="brief">
+<div class="cta"><a class="btn p" id="studio-book" href="https://book.squareup.com/appointments/5xrmlc39z2wo4n/location/LSEBGBEBY0DG9">Book Studio</a><a class="btn" href="tel:7194157015">Call 719-415-7015</a><a class="btn" href="sms:7194157015">Text me</a><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfc_hEoJq5VvDbBCKETnASswttojCvyvAAOPyaSqAzqgnKSoA/viewform">Request a video</a><a class="btn" href="mailto:indeedopebeats@gmail.com?subject=Booking">Send a demo</a></div>
+<section id="winter-promo" hidden class="promo" aria-label="Limited-time studio and music video rates"><p class="promo-kicker">2027 PRICE DROP · THROUGH FEB 28</p><h2>More music. Less money.</h2><div class="promo-rates"><p><strong>$30/hr</strong><br>Studio time · beatmaking + mixing included<br><small>$15/hr deposit</small></p><p><strong>$125</strong><br>Run-n-gun music video<br><small>Two for $225</small></p></div><p class="n">Limited-time rates through February 28, 2027 (Mountain Time). Standard booking terms apply.</p></section><dl class="brief">
 <div><dt>Colorado</dt><dd>Pricing shown</dd></div>
 <div><dt>+$50</dt><dd>Outside Metro Denver</dd></div>
 <div><dt>50%</dt><dd>Deposit locks your slot</dd></div>
@@ -127,7 +127,14 @@ footer li span{color:var(--text);font-weight:600}
 
 <div class="dock"><a class="btn p" href="tel:7194157015">Call</a><a class="btn" href="sms:7194157015">Text</a></div>
 <script>
-const D=`
+const promoActive=Date.now()<Date.parse("2027-03-01T00:00:00-07:00");
+if(promoActive){
+ document.getElementById("winter-promo").hidden=false;
+ const book=document.getElementById("studio-book");
+ book.href="sms:7194157015?body="+encodeURIComponent("Hey, I want to book the $30/hr studio promo.");
+ book.textContent="Text to book studio promo";
+}
+let D=`
 S|Recording & Engineering|In-studio sessions or remote. Mixed and mastered, ready for streaming.
 G|Studio Recording|Client in studio. Vocals, punch-ins, overdubs, comping and session prep, recorded in my studio.
 I|Hourly session||$50/hr
@@ -276,6 +283,10 @@ G|Content Day|Social media. Scheduled filming session with multiple edited verti
 G|Artist Development|Strategy. Consultation, brand assessment, release plan and a prioritized action list.
 G|Event Coverage|Live events. Defined coverage window, recap video and selected photo or short-form deliverables.
 `;
+if(promoActive){
+ D=D.replace("I|Hourly session||$50/hr","I|Hourly studio session (promo)|Beatmaking and mixing included; $15/hr deposit|$30/hr");
+ D=D.replace("I|Production, run-n-gun||$250","I|Production, run-n-gun (promo)|Through Feb. 28|$125\nI|Two run-n-gun music videos (promo)||$225");
+}
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
 let h="",open=false,first=true;
 const closeG=()=>{h+="</div>"};
